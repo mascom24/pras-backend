@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
     context-path: /api
 
@@ -8,9 +8,9 @@ spring:
     name: PRAS API
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/pras_db
-    username: postgres
-    password: mahir@2026
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -25,11 +25,10 @@ spring:
           time_zone: UTC
 
   mail:
-    host: smtp.gmail.com
-    port: 587
-    username: solidy789@gmail.com
-    password: gwlctrwjiipzjblj
-
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -52,17 +51,17 @@ springdoc:
     tagsSorter: alpha
 
 jwt:
-  secret: CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_AT_LEAST_64_CHARACTERS
-  access-token-expiration: 1800000
-  refresh-token-expiration: 604800000
+  secret: ${JWT_SECRET}
+  access-token-expiration: ${JWT_ACCESS_EXPIRATION:1800000}
+  refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000}
 
 app:
   otp:
-    length: 6
-    expiry-minutes: 10
+    length: ${OTP_LENGTH:6}
+    expiry-minutes: ${OTP_EXPIRY:10}
 
   api-key:
-    length: 64
+    length: ${API_KEY_LENGTH:64}
 
   recovery:
-    max-attempts: 5
+    max-attempts: ${RECOVERY_MAX_ATTEMPTS:5}

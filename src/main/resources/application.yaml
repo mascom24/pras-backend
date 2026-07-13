@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: PRAS API
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pras_db
+    username: postgres
+    password: mahir@2026
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: solidy789@gmail.com
+    password: gwlctrwjiipzjblj
+
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+
+springdoc:
+  api-docs:
+    path: /docs
+  swagger-ui:
+    path: /swagger
+    operationsSorter: method
+    tagsSorter: alpha
+
+jwt:
+  secret: CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_AT_LEAST_64_CHARACTERS
+  access-token-expiration: 1800000
+  refresh-token-expiration: 604800000
+
+app:
+  otp:
+    length: 6
+    expiry-minutes: 10
+
+  api-key:
+    length: 64
+
+  recovery:
+    max-attempts: 5

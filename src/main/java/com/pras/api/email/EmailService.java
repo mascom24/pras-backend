@@ -59,7 +59,7 @@ public class EmailService {
                                     font-size:28px;
                                     letter-spacing:1px;
                                 ">
-                                    PRAS Security
+                                    PRAS
                                 </h2>
 
                             </div>

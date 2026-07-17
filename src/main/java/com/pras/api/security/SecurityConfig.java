@@ -100,8 +100,8 @@ public class SecurityConfig {
 
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:4200",
-                "http://localhost:51870",
-                "https://prapis.netlify.app"
+                "http://localhost:58024",
+                "https://prapis.netlify.app/"
         ));
 
         configuration.setAllowedMethods(List.of(
